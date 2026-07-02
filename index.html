@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus To-Do (Clon)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="user-box">
+      <div class="avatar">👤</div>
+      <span class="username" id="username">Diego Osses</span>
+      <span class="chevron">▾</span>
+    </div>
+
+    <nav class="smart-lists">
+      <button class="smart-item" data-list="today">
+        <span class="dot orange"></span> Mañana
+        <span class="counts" id="count-today">0m · 0</span>
+      </button>
+      <button class="smart-item" data-list="week">
+        <span class="dot blue"></span> Esta semana
+        <span class="counts" id="count-week">0m · 0</span>
+      </button>
+      <button class="smart-item" data-list="planned">
+        <span class="dot cyan"></span> Planificado
+        <span class="counts" id="count-planned">0m · 0</span>
+      </button>
+      <button class="smart-item" data-list="events">
+        <span class="dot green"></span> Eventos
+        <span class="counts" id="count-events">0m · 0</span>
+      </button>
+      <button class="smart-item" data-list="completed">
+        <span class="dot gray"></span> Completado
+        <span class="counts" id="count-completed">0m · 0</span>
+      </button>
+      <button class="smart-item" data-list="all">
+        <span class="dot indigo"></span> Tareas
+        <span class="counts" id="count-all">0m · 0</span>
+      </button>
+    </nav>
+
+    <div class="projects-header">Proyectos</div>
+    <ul class="project-list" id="projectList"></ul>
+
+    <button class="new-project-btn" id="newProjectBtn">+ Nuevo Proyecto</button>
+  </aside>
+
+  <main class="main">
+    <header class="main-header">
+      <h1 id="listTitle">Mañana</h1>
+      <div class="header-icons">
+        <button class="icon-btn" id="reportBtn" title="Reporte">📊</button>
+        <button class="icon-btn" id="settingsBtn" title="Ajustes">⚙️</button>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat">
+        <span class="stat-value" id="statEstimated">0<small>min</small></span>
+        <span class="stat-label">Tiempo estimado</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statPending">0</span>
+        <span class="stat-label">Tareas a completar</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statElapsed">0<small>min</small></span>
+        <span class="stat-label">Tiempo transcurrido</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statCompleted">0</span>
+        <span class="stat-label">Tareas completadas</span>
+      </div>
+    </section>
+
+    <div class="add-task-box">
+      <span class="plus">+</span>
+      <input type="text" id="taskInput" placeholder='Añadir tarea en "Mañana", presiona Enter para guardar'>
+      <button class="task-time-btn" id="taskTimeBtn">🕐 <span id="taskTimeLabel">25min</span></button>
+    </div>
+
+    <ul class="task-list" id="taskList"></ul>
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">🗒️</div>
+      <p class="empty-title">Sin tarea</p>
+      <p class="empty-sub">Haz click en la caja de arriba para añadir una nueva tarea</p>
+    </div>
+
+    <div class="pomodoro-widget">
+      <div class="pomo-ring">
+        <svg viewBox="0 0 120 120" class="pomo-svg">
+          <circle cx="60" cy="60" r="54" class="pomo-track"></circle>
+          <circle cx="60" cy="60" r="54" class="pomo-progress" id="pomoProgress"></circle>
+        </svg>
+        <div class="pomo-time" id="pomoTime">25:00</div>
+      </div>
+      <button class="pomo-play" id="pomoPlay">▶</button>
+      <div class="pomo-modes">
+        <button class="pomo-mode active" data-mode="focus">Enfoque</button>
+        <button class="pomo-mode" data-mode="short">Descanso corto</button>
+        <button class="pomo-mode" data-mode="long">Descanso largo</button>
+      </div>
+      <span class="pomo-task-label" id="pomoTaskLabel">Sin tarea activa</span>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="reportOverlay">
+    <div class="modal report-modal">
+      <div class="modal-header">
+        <h2>Reporte</h2>
+        <button class="close-btn" id="closeReport">✕</button>
+      </div>
+
+      <div class="report-cards">
+        <div class="report-card">
+          <span class="rc-dot red"></span> Tiempo total
+          <div class="rc-value" id="rTotalTime">0h 0min</div>
+        </div>
+        <div class="report-card">
+          <span class="rc-dot red"></span> Pomodoros de esta semana
+          <div class="rc-value" id="rPomoWeek">0min</div>
+        </div>
+        <div class="report-card">
+          <span class="rc-dot red"></span> Pomodoros de hoy
+          <div class="rc-value" id="rPomoToday">0min</div>
+        </div>
+        <div class="report-card">
+          <span class="rc-dot blue"></span> Total de tareas completadas
+          <div class="rc-value" id="rTasksTotal">0</div>
+        </div>
+        <div class="report-card">
+          <span class="rc-dot blue"></span> Tareas completadas esta semana
+          <div class="rc-value" id="rTasksWeek">0</div>
+        </div>
+      </div>
+
+      <div class="report-charts">
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Gráfico del Tiempo de Enfoque</h3>
+            <span class="chart-meta" id="focusChartMeta">Máximo: 0min · Promedio: 0min</span>
+          </div>
+          <canvas id="focusChart" width="560" height="220"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Tareas completadas</h3>
+            <span class="chart-meta" id="tasksChartMeta">Máximo: 0 · Promedio: 0</span>
+          </div>
+          <canvas id="tasksChart" width="560" height="220"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="projectOverlay">
+    <div class="modal small-modal">
+      <div class="modal-header">
+        <h2>Nuevo Proyecto</h2>
+        <button class="close-btn" id="closeProject">✕</button>
+      </div>
+      <input type="text" id="projectNameInput" class="text-field" placeholder="Nombre del proyecto">
+      <div class="color-picker" id="colorPicker"></div>
+      <button class="primary-btn" id="saveProjectBtn">Guardar</button>
+    </div>
+  </div>
+
+</div>
+
+<audio id="pomoSound" preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
